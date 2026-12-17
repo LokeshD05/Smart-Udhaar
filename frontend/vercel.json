@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/(login|register|dashboard|customers|transactions){/}?",
+      "destination": "/index.html"
+    }
+  ]
+}

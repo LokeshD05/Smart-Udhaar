@@ -11,17 +11,30 @@ function Login() {
     password: "",
   });
 
+  const [loginError, setLoginError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    setLoginError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    setLoginError("");
+    setSubmitting(true);
     try {
       await API.post("/auth/login", form);
       navigate("/dashboard");
     } catch (error) {
-      alert(error.response?.data?.message || "Login failed");
+      setLoginError(
+        error.response?.status === 401
+          ? "Incorrect email or password."
+          : "Could not sign in. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -50,8 +63,9 @@ function Login() {
 
           <form onSubmit={handleSubmit}>
             <div className="auth-field-group">
-              <label className="auth-label">Email address</label>
+              <label className="auth-label" htmlFor="login-email">Email address</label>
               <input
+                id="login-email"
                 className="auth-input"
                 type="email"
                 name="email"
@@ -62,19 +76,22 @@ function Login() {
             </div>
 
             <div className="auth-field-group">
-              <label className="auth-label">Password</label>
+              <label className="auth-label" htmlFor="login-password">Password</label>
               <input
+                id="login-password"
                 className="auth-input"
                 type="password"
                 name="password"
                 placeholder="••••••••"
                 required
+                aria-describedby={loginError ? "login-error" : undefined}
                 onChange={handleChange}
               />
+              {loginError && <p className="auth-error" id="login-error" role="alert">{loginError}</p>}
             </div>
 
-            <button className="auth-btn" type="submit">
-              Sign in
+            <button className="auth-btn" type="submit" disabled={submitting}>
+              {submitting ? "Signing in…" : "Sign in"}
             </button>
           </form>
 

@@ -154,8 +154,8 @@
 .logout-btn {
   width: 100%;
   padding: 8px;
-  background: color-mix(in srgb, var(--panel) 12%, var(--brand));
-  color: var(--on-brand);
+  background: var(--credit);
+  color: #fff;
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 13px;
@@ -166,7 +166,7 @@
 }
 
 .logout-btn:hover {
-  background: var(--chrome);
+  background: color-mix(in srgb, var(--credit) 88%, black);
 }
 
 @media (max-width: 768px) {

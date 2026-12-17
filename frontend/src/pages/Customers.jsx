@@ -113,7 +113,7 @@ export default function Customers() {
         <div className="customers-panel-header">
           <div className="customers-panel-title-row">
             <h1 className="customers-panel-title">Customers</h1>
-            <button className="btn-primary" onClick={() => setShowCustomerModal(true)}>+ Add</button>
+            <button className="btn-primary btn-primary--black" onClick={() => setShowCustomerModal(true)}>+ Add</button>
           </div>
           <input
             type="text"
@@ -189,7 +189,7 @@ export default function Customers() {
                     ₹{Math.abs(selected.balance).toLocaleString()}
                   </p>
                 </div>
-                <button className="btn-primary" onClick={() => setShowTxnModal(true)}>+ Add Entry</button>
+                <button className="btn-primary btn-primary--black" onClick={() => setShowTxnModal(true)}>+ Add Entry</button>
               </div>
             </div>
 
@@ -220,7 +220,7 @@ export default function Customers() {
             </div>
             <div className="modal-footer">
               <button className="btn-cancel" onClick={() => setShowCustomerModal(false)}>Cancel</button>
-              <button className="btn-primary" onClick={handleAddCustomer} disabled={adding || !form.name.trim()}>
+              <button className="btn-primary btn-primary--black" onClick={handleAddCustomer} disabled={adding || !form.name.trim()}>
                 {adding ? "Adding..." : "Add Customer"}
               </button>
             </div>
